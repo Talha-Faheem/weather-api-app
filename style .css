@@ -97,3 +97,52 @@ body{
 .small{
     font-size: 14px;
 }
+
+.errorbox{
+    display: flex;
+    flex-direction:column ;
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+   
+}
+
+.errormsg{
+    position: relative;
+    display: flex;
+    /* justify-content: space-around; */
+    gap: 20px;
+    align-items: center;
+    width: 300px;
+    height: 80px;
+    background-color: white;
+    color: black;
+    margin: 10px 0;
+    font-weight: 500;
+}
+.errorbox i{
+    color: red;
+    margin: 0 12px;
+}
+.error i{
+    color: rgba(226, 226, 8, 0.877);
+}
+.errormsg::after{
+    content: " ";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background-color: red;
+    animation: new 3s linear forwards;
+}
+
+.error::after{
+    background-color: rgba(226, 226, 8, 0.877);
+}
+@keyframes new {
+    100%{
+        width: 0;
+    }
+}

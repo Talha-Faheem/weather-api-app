@@ -10,7 +10,17 @@ document.querySelector(".search").addEventListener("click", async () => {
     console.log(a.value)
     let weatherdata = await weather(a.value)
     let weatherIcon=document.querySelector(".weather-icon")
-    if (weatherdata.cod == 200) {
+    if(a.value===""){
+        let errormsg=document.createElement("div")
+        errormsg.classList.add("errormsg")
+        errormsg.classList.add("error")
+        errormsg.innerHTML='<i class="fa-solid fa-circle-exclamation"></i> Input is empty write a city name'
+        document.querySelector(".errorbox").appendChild(errormsg)
+
+        setTimeout(() => {
+            errormsg.remove()
+        }, 3000);
+    } else if (weatherdata.cod == 200 && a.value!=" ") {
         if (weatherdata.weather[0].main == "Clouds" && weatherdata.main.temp <=35 ) {
             weatherIcon.src = "images/cloudy-cloud.png";
             document.querySelector(".card").style.background="linear-gradient(135deg,#00f1fe,#5b548a)"
@@ -36,9 +46,13 @@ document.querySelector(".search").addEventListener("click", async () => {
         document.querySelector(".Wind").textContent = weatherdata.wind.speed + "km/h"
         document.querySelector(".city").textContent = weatherdata.name
     } else {
-        document.querySelector(".city").textContent = "Invalid City Name"
-        document.querySelector(".temp").textContent = 0 + "°C";
-        document.querySelector(".humidity").textContent = 0 + "%"
-        document.querySelector(".Wind").textContent = 0 + " km/h"
+        let errormsg=document.createElement("div")
+        errormsg.classList.add("errormsg")
+        errormsg.innerHTML='<i class="fa-solid fa-circle-exclamation"></i> Invalid City Name'
+        document.querySelector(".errorbox").appendChild(errormsg)
+
+        setTimeout(() => {
+            errormsg.remove()
+        }, 3000);
     }
 })
